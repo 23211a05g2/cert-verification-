@@ -1,0 +1,38 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "019ca803-177e-7f37-b4ee-9bf1944d1532",
+  "main": "./src/worker/index.ts",
+  "compatibility_date": "2025-06-17",
+  "compatibility_flags": ["nodejs_compat"],
+  "observability": {
+    "enabled": true
+  },
+  "upload_source_maps": true,
+  "assets": {
+    "not_found_handling": "single-page-application"
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "019ca803-177e-7f37-b4ee-9bf1944d1532",
+      "database_id": "019ca803-177e-7f37-b4ee-9bf1944d1532"
+    }
+  ],
+  // r2_buckets removed because the bucket isn't enabled in the account
+  // "r2_buckets": [
+  //   {
+  //     "binding": "R2_BUCKET",
+  //     "bucket_name": "019ca803-177e-7f37-b4ee-9bf1944d1532"
+  //   }
+  // ],
+	  "services": [
+	    {
+	      "binding": "EMAILS",
+	      "service": "emails-service",
+	      "entrypoint": "EmailService",
+	      "props": {
+	        "appId": "019ca803-177e-7f37-b4ee-9bf1944d1532"
+	      }
+	    }
+	  ]
+	}
